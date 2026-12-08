@@ -79,6 +79,14 @@ ALTER TABLE economia_registros ENABLE ROW LEVEL SECURITY;
 ALTER TABLE valor_suelo ENABLE ROW LEVEL SECURITY;
 ALTER TABLE senderos_fichas ENABLE ROW LEVEL SECURITY;
 
+-- Permitir consultas públicas de lectura a las tablas del frontend.
+GRANT USAGE ON SCHEMA public TO anon;
+GRANT SELECT ON TABLE proyectos TO anon;
+GRANT SELECT ON TABLE seguridad_estadisticas TO anon;
+GRANT SELECT ON TABLE economia_registros TO anon;
+GRANT SELECT ON TABLE valor_suelo TO anon;
+GRANT SELECT ON TABLE senderos_fichas TO anon;
+
 CREATE POLICY "Lectura pública de proyectos" ON proyectos FOR SELECT USING (true);
 CREATE POLICY "Lectura pública de seguridad" ON seguridad_estadisticas FOR SELECT USING (true);
 CREATE POLICY "Lectura pública de economía" ON economia_registros FOR SELECT USING (true);

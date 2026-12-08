@@ -4,3 +4,5 @@ tmp/
 backup_imagenes_senderos_*/
 data/.gitkeep
 data/~$*.xlsx
+.env
+.env*.local
