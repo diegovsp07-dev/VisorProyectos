@@ -87,6 +87,20 @@ GRANT SELECT ON TABLE economia_registros TO anon;
 GRANT SELECT ON TABLE valor_suelo TO anon;
 GRANT SELECT ON TABLE senderos_fichas TO anon;
 
+-- Permitir que el importador backend escriba usando la clave secreta (service_role).
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE proyectos TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE seguridad_estadisticas TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE economia_registros TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE valor_suelo TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE senderos_fichas TO service_role;
+GRANT USAGE, SELECT ON SEQUENCE
+    public.seguridad_estadisticas_id_seq,
+    public.economia_registros_id_seq,
+    public.valor_suelo_id_seq,
+    public.senderos_fichas_id_seq
+TO service_role;
+
 CREATE POLICY "Lectura pública de proyectos" ON proyectos FOR SELECT USING (true);
 CREATE POLICY "Lectura pública de seguridad" ON seguridad_estadisticas FOR SELECT USING (true);
 CREATE POLICY "Lectura pública de economía" ON economia_registros FOR SELECT USING (true);
