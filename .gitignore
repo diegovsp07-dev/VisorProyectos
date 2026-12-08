@@ -6,3 +6,5 @@ data/.gitkeep
 data/~$*.xlsx
 .env
 .env*.local
+db_cluster-13-11-2026@23-49-42.backup
+db_cluster-13-11-2026@23-49-42.backup.gz
